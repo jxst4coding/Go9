@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1142951_FinalTerm｜九路圍棋</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="v4.css">
+</head>
+<body data-theme="classic">
+<div class="app">
+<header class="topbar">
+  <div><div class="eyebrow">GO • 9×9</div><h1>九路圍棋</h1></div>
+  <div class="header-actions"><button id="menuBtn" class="ghost">主選單</button><button id="themeBtn" class="ghost">切換棋盤主題</button><button id="soundBtn" class="ghost">設定</button></div>
+</header>
+<main class="layout">
+<section class="board-card">
+  <div class="board-head"><div><strong id="turnLabel">黑棋回合</strong><small id="modeLabel">本地雙人</small></div><div class="caps"><span>黑提子 <b id="blackCaptures">0</b></span><span>白提子 <b id="whiteCaptures">0</b></span></div></div>
+  <div class="info"><span>時間 <b id="clock">00:00</b></span><span id="think" class="hidden">電腦思考中<i></i><i></i><i></i></span></div><div class="board-wrap"><canvas id="board" width="720" height="720" aria-label="九路圍棋棋盤"></canvas><div id="hand" class="hand" aria-hidden="true"></div></div>
+  <div class="board-foot"><span id="status">點擊交叉點落子</span><span id="lastMove">尚未落子</span></div>
+</section>
+<aside class="sidebar">
+  <section class="panel">
+    <h2>開始對弈</h2>
+    <label>模式<select id="mode"><option value="local">本地雙人</option><option value="ai">對戰電腦</option></select></label>
+    <label id="difficultyWrap">電腦難度<select id="difficulty"><option value="easy">初級</option><option value="normal" selected>普通</option><option value="hard">進階</option></select></label>
+    <div class="button-grid"><button id="newBtn" class="primary">新棋局</button><button id="undoBtn">悔棋</button><button id="redoBtn">重做</button><button id="passBtn">停一手</button><button id="replayBtn">棋譜回放</button><button id="scoreBtn">計算地盤</button><button id="hintBtn">提示好手</button><button id="saveBtn">儲存棋局</button><button id="loadBtn">讀取棋局</button><button id="libBtn">氣數：開</button></div>
+  </section>
+  <section class="panel">
+    <h2>棋局資訊</h2>
+    <div class="stat"><span>落子數</span><b id="moveCount">0</b></div><div class="stat"><span>連續停一手</span><b id="passes">0 / 2</b></div>
+    <div class="stat"><span>棋局狀態</span><b id="gameState">進行中</b></div>
+    <div class="score-box"><div><small>黑方數子（估算）</small><strong id="blackScore">0</strong></div><div><small>白方數子（含貼目）</small><strong id="whiteScore">6.5</strong></div></div>
+    <p class="hint">九路棋盤採簡化中國數子法估算（棋子＋圍住的空點，白貼 6.5 目，不判定死子）。雙方連續停一手後進入終局；也可按「計算地盤」提前結算。提示功能會標示當前一手的候選位置。</p>
+  </section>
+  <section class="panel">
+    <h2>棋譜回放</h2><div class="replay-controls"><button id="prevBtn">← 上一步</button><span id="replayPos">未開始</span><button id="nextBtn">下一步 →</button></div>
+    <p class="hint">回放期間可逐手查看棋局，結束回放會恢復目前盤面。</p>
+  </section>
+</aside>
+</main>
+<footer>9×9 Go · HTML / CSS / JavaScript · 可部署至 GitHub Pages</footer>
+</div>
+<div id="modal" class="modal hidden"><div class="modal-box"><h2 id="modalTitle">棋局結束</h2><p id="modalText"></p><button id="modalClose" class="primary">返回棋盤</button></div></div>
+<script src="ai.js"></script><script src="audio.js"></script><script src="game.js"></script><script src="hand.js"></script><script src="v4.js"></script>
+</body></html>
