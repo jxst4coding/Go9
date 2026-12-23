@@ -9,33 +9,10 @@
 - 棋盤主題切換、落子／提子／停一手／勝利音效與 Web Audio 合成的持續背景氛圍音
 - Web Audio API 合成背景旋律與落子／提子／停一手／勝利音效（音效與背景音樂共用音訊引擎，互不覆蓋）\n- 音效開關、響應式版面
 
-## 使用方式
-直接以瀏覽器開啟 `index.html` 即可遊玩。若瀏覽器限制本地檔案，可使用 VS Code Live Server。
-
-## GitHub Pages 部署
-1. 在 GitHub 建立 Repository（例如 `Go9-FinalTerm`）。
-2. 上傳 `index.html`、`style.css`、`game.js`、`README.md`。
-3. 開啟 Repository 的 **Settings → Pages**。
-4. 在 **Build and deployment** 選 `Deploy from a branch`，Branch 選 `main`、資料夾選 `/ (root)`，按 Save。
-5. 等待部署完成，網址通常為 `https://你的帳號.github.io/Repository名稱/`。
-
-## 標題學號設定
-目前標題為「學號_FinalTerm｜九路圍棋」。請在 `index.html` 修改 `<title>` ，填入自己的學號。
-
-## 注意
-這是教學與作業展示用的九路圍棋簡化版：AI 為啟發式落子；地盤以簡化區域歸屬估算；有基本打劫禁止立即回提，但未實作完整超級劫規則與死活確認流程。
-
-## V4 新增功能
-主選單、多存檔（LocalStorage）、對局紀錄、氣數顯示與叫吃警告、彈跳與提子粒子、結算畫面、三級 AI、音樂／音效獨立開關與音量、操作教學。
-
 ## 操作說明
 - 主選單選模式與難度後按「開始遊戲」。點空點落子，點棋子看氣。
 - 「儲存棋局」保存；「讀取棋局」載入或刪除。「設定」調整音訊與主題。
 - 音訊需在第一次點擊後才會播放（瀏覽器限制）。
 
-## 檔案
-`game.js` 規則與回放、`ai.js` 電腦、`audio.js` 音訊、`hand.js` 落子手臂、`v4.js` 介面功能、`style.css`／`v4.css` 樣式。
-GitHub Pages 部署步驟同上，但請上傳資料夾內**全部**檔案。
 
-## V4 規則調整
-計分改為簡化中國數子法（不再把提子另加進地盤）。AI 為啟發式，棋力有限。
+
